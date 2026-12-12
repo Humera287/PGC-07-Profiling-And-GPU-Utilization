@@ -31,7 +31,7 @@ python --version && nvidia-smi && python -c "import torch; print('PyTorch:', tor
 ```
 > **Command Explanation:** Prints the Python version, shows the `nvidia-smi` GPU table (NVIDIA GeForce RTX 5060 Ti), and confirms PyTorch detects CUDA.
 
-![Environment and GPU Check](ss/nvisi-smi.png)
+![Environment and GPU Check](output/nvisi-smi.png)
 
 ---
 
@@ -51,7 +51,7 @@ python src/gpu_workload.py --mode baseline --steps 200 --trace trace_baseline.js
 ```
 > **Command Explanation:** Executes the baseline workload on the GPU (`3.877 s` total time, `51.6 batches/s`) and exports `trace_baseline.json`.
 
-![Baseline Workload Execution](ss/baseline_workload_execution.png)
+![Baseline Workload Execution](output/baseline_workload_execution.png)
 
 ---
 
@@ -62,9 +62,9 @@ python src/analyze_trace.py --trace trace_baseline.json
 ```
 > **Command Explanation:** Computes profiled window (`206.41 ms`), kernel busy time (`97.37 ms`), GPU utilization (`47.2%`), copy busy time (`104.17 ms`), overlap (`0.00 ms`), and idle gaps above `50 us` (`97.15 ms`).
 
-![Baseline Trace Analysis](ss/baseline_trace_analysis.png)
+![Baseline Trace Analysis](output/baseline_trace_analysis.png)
 
-![Baseline Perfetto Timeline](ss/baseline_timeline.png)
+![Baseline Perfetto Timeline](output/baseline_timeline.png)
 
 ---
 
@@ -75,7 +75,7 @@ python src/gpu_workload.py --mode optimized --steps 200 --trace trace_optimized.
 ```
 > **Command Explanation:** Executes the optimized workload (`1.865 s` total time, `107.2 batches/s`) with pinned host-to-device copies and exports `trace_optimized.json`.
 
-![Optimized Workload Execution](ss/optimised_workload_execution.png)
+![Optimized Workload Execution](output/optimised_workload_execution.png)
 
 ---
 
@@ -86,9 +86,9 @@ python src/analyze_trace.py --trace trace_optimized.json
 ```
 > **Command Explanation:** Computes profiled window (`104.09 ms`), kernel busy time (`98.17 ms`), GPU utilization (`94.3%`), copy busy time (`51.14 ms`), copy-kernel overlap (`45.48 ms`), and idle gaps above `50 us` (`0.00 ms`).
 
-![Optimized Trace Analysis](ss/optimised_trace_analysis.png)
+![Optimized Trace Analysis](output/optimised_trace_analysis.png)
 
-![Optimized Perfetto Timeline](ss/optimized_timeline.png)
+![Optimized Perfetto Timeline](output/optimized_timeline.png)
 
 ---
 
@@ -136,7 +136,7 @@ Experiment_7_GPU_Profiling/
 ├── src/
 │   ├── gpu_workload.py
 │   └── analyze_trace.py
-├── ss/
+├── output/
 │   ├── nvisi-smi.png
 │   ├── baseline_workload_execution.png
 │   ├── baseline_trace_analysis.png
@@ -158,3 +158,11 @@ Experiment_7_GPU_Profiling/
 ├── requirements.txt
 └── README.md
 ```
+
+---
+
+## Conclusion
+
+In this experiment, GPU profiling was performed to analyze and improve workload execution. The baseline and optimized implementations were compared using GPU utilization, execution time, and performance graphs. Techniques such as pinned memory, CUDA streams, and double buffering helped improve data transfer and computation overlap. Overall, the experiment demonstrated how profiling helps identify performance bottlenecks and optimize GPU utilization.
+
+---
